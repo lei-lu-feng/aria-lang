@@ -99,3 +99,7 @@ aria-lang/
 - **小修订**：0.01 步进（v1.04、…），不动语义骨架。
 - **大修订**：1.0 步进（v2.0、…），可改语义骨架。
 - **实验性**：以 `a` 后缀标记，不承诺向后兼容。
+
+## License
+
+Released under the [MIT License](./LICENSE).
