@@ -2,6 +2,9 @@
 
 > 一门以散文之形、事务之骨、效应之言语立身的语言。
 
+> [!WARNING]
+> **状态：仅有规范（specification），尚无实现。** 目前没有编译器或解释器，本仓库是语言设计作品，欢迎对规范本身提出反馈。
+
 - **当前版本**：v1.03（正交风格轴正式化）
 - **开发状态**：规范设计阶段，尚未实现编译器 / 解释器。
 
@@ -19,6 +22,60 @@ Aria 是一门正在设计中的编程语言。它的规矩由三条律立起：
 - **段落即事务**：段若成，全成；段若败，全败。`fail` 不是跳转，是回滚。
 - **效应即言语**：函数所说所做，写在签名上。说 `does io` 才能说话；说 `does fail` 才能失败。不说不做。
 
+## 示例：同一程序，两种风格
+
+风格只改词汇与符号，不改语义；不同风格产生完全相同的中间表示。下面是同一个词频统计程序的两种方言。
+
+**Standard（自然如散文）**
+
+```
+Style Standard
+
+use std.text
+use std.map
+use std.option
+
+Let count_words be a function of (block: text), yielding Map<text, i32>, does fail:
+    Let words be split(block)
+    Let counts be Map()
+    For each w in words:
+        Let prev be (counts at w) or 0
+        Let counts become counts with (w -> wrapping (prev + 1))
+    counts
+
+Let main be a function yielding unit, does io, does fail:
+    Let block be "the quick brown fox the fox"
+    Let counts be count_words(block)?
+    For each (w, c) in counts:
+        Say w and ": " and c
+```
+
+**Terse（简练如电报）**
+
+```
+Style Terse
+
+import std.text
+import std.map
+import std.option
+
+fn count_words(block: text) -> Map<text, i32>, does fail:
+    words := split(block)
+    counts := Map()
+    for w in words:
+        prev := (counts at w) or 0
+        counts = counts with (w -> ⌀(prev + 1))
+    counts
+
+fn main() -> unit, does io, does fail:
+    block := "the quick brown fox the fox"
+    counts := count_words(block)?
+    for (w, c) in counts:
+        say w ∧ ": " ∧ c
+```
+
+更多风格（Grand、Divine、Theatrical、Statutory、Formal）与完整对照见宪法附录丁、附录丙。
+
 ## 文档
 
 完整语言规范（宪法 v1.03）见：
@@ -30,7 +87,7 @@ Aria 是一门正在设计中的编程语言。它的规矩由三条律立起：
 ## 目录结构
 
 ```
-aria/
+aria-lang/
 ├── README.md                        # 项目简介（本文件）
 └── docs/
     └── aria-constitution-v1.03.md   # 完整宪法 v1.03
