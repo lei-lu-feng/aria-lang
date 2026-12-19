@@ -1,5 +1,7 @@
 # Aria
 
+[English](./README.en.md) | 中文
+
 > 一门以散文之形、事务之骨、效应之言语立身的语言。
 
 > [!WARNING]
@@ -28,7 +30,7 @@ Aria 想验证一个想法：把"代价写在明面上""段落像事务一样回
 
 ## 示例：同一程序，两种风格
 
-风格只改词汇与符号，不改语义；不同风格产生完全相同的中间表示。下面是同一个词频统计程序的两种方言。
+风格只改词汇与符号，不改语义；不同风格产生完全相同的中间表示。下面是同一个词频统计程序的两种方言。更多风格见 [全风格示例](./examples/count_words.md)。
 
 **Standard（自然如散文）**
 
@@ -82,9 +84,10 @@ fn main() -> unit, does io, does fail:
 
 ## 文档
 
-完整语言规范（宪法 v1.03）见：
+完整语言规范（宪法 v1.03）提供中英双语：
 
-- [docs/aria-constitution-v1.03.md](./docs/aria-constitution-v1.03.md)
+- 中文：[docs/aria-constitution-v1.03.zh.md](./docs/aria-constitution-v1.03.zh.md)
+- English：[docs/aria-constitution-v1.03.en.md](./docs/aria-constitution-v1.03.en.md)
 
 内容涵盖：风格系统（内置 Terse / Standard / Grand，及实现提供的 Statutory / Formal 等正交轴风格）、字与词、句式、类型系统、时间线、事务语义、效应、并发通道、内存模型、标准库，以及槽位表、同例对照、事务交互表等附录。
 
@@ -92,11 +95,15 @@ fn main() -> unit, does io, does fail:
 
 ```
 aria-lang/
-├── README.md                        # 项目简介（本文件）
-├── CONTRIBUTING.md                  # 贡献指南与反馈方式
+├── README.md                        # 项目简介（中文）
+├── README.en.md                    # Project intro (English)
+├── CONTRIBUTING.md                 # 贡献指南与反馈方式
 ├── LICENSE                          # MIT License
+├── examples/
+│   └── count_words.md               # 同一程序的全部风格示例
 └── docs/
-    └── aria-constitution-v1.03.md   # 完整宪法 v1.03
+    ├── aria-constitution-v1.03.zh.md  # 完整宪法 v1.03（中文）
+    └── aria-constitution-v1.03.en.md    # Constitution v1.03 (English)
 ```
 
 ## 版本说明
